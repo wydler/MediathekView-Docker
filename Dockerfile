@@ -48,7 +48,7 @@ RUN mkdir -p /opt/MediathekView \
 # ----------------------------------------
 # Stage 2: Runtime
 # ----------------------------------------
-FROM jlesage/baseimage-gui:debian-13-v4.14.0@sha256:887c603e603eb14f9dc18a0d8076b465a38504da0b57317c1fb402f3bc7ebd05
+FROM jlesage/baseimage-gui:debian-13-v4.15.1@sha256:8ad845b08c78483a6cc24cbfee8db55576bd6988f9fb6bbb6a99dbec8cefa641
 
 # Build-Argument
 ARG APP_VERSION
