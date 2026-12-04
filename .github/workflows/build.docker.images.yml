@@ -143,8 +143,8 @@ jobs:
 
           IMAGE="${{ env.REGISTRY }}/${{ steps.tags.outputs.docker }}@${{ steps.build.outputs.digest }}"
 
-          for i in {1..12}; do
-            echo "Verification attempt ${i}/12..."
+          for i in {1..36}; do
+            echo "Verification attempt ${i}/36..."
 
             if cosign verify \
                 --key cosign.pub \
@@ -155,11 +155,11 @@ jobs:
               exit 0
             fi
 
-            echo "Signature not yet available. Waiting 5 seconds..."
-            sleep 5
+            echo "Signature not yet available. Waiting 10 seconds..."
+            sleep 10
           done
 
-          echo "ERROR: Signature could not be verified after 60 seconds."
+          echo "ERROR: Signature could not be verified after 360 seconds."
           exit 1
 
       - name: Show Cosign artifact tree
